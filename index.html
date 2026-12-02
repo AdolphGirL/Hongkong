@@ -1,0 +1,299 @@
+<title>香港自由行手冊</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel, family group
+   IDEA Star Ferry ticket + MTR signage: green/white ferry livery, red minibus accent
+   PICTURE harbour skyline band with the selected day's route of stops drawn on the water
+   COLOUR white ground, ferry green #0c6b4c, minibus red #d8262f, harbour ink #10302a
+   TYPE Noto Sans TC 900 display + Noto Sans TC text
+   LAYOUT phone first: title, skyline band, sticky tabs, timeline list with big hanging times */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1714);--ink:light-dark(#10211c,#e8f2ee);--mute:light-dark(#55665f,#9fb3ab);--line:light-dark(#dfe8e4,#1f332d);--soft:light-dark(#eef6f2,#12241f);--g:light-dark(#0c6b4c,#3fbf8c);--r:light-dark(#d8262f,#ff5c63);--y:light-dark(#fff4d6,#2b2410);--yk:light-dark(#7a5300,#ffd479)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-top:22px}
+h1{font-size:clamp(32px,8vw,48px);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin:0}
+.sub{color:var(--mute);margin:6px 0 0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{background:var(--soft);border-radius:999px;padding:3px 12px;font-size:14px;white-space:nowrap}
+.sky{position:relative;height:170px;margin-top:16px;border-radius:18px;overflow:hidden;background:var(--g)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:14px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.tabs button{flex:1 0 auto;font:inherit;font-size:15px;font-weight:700;border:0;border-radius:10px;padding:8px 12px;background:transparent;color:var(--mute);cursor:pointer;min-height:44px;line-height:1.2}
+.tabs button small{display:block;font-size:12px;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--g);color:#fff}
+section{padding-block:18px 40px}
+h2{font-size:24px;font-weight:900;margin:8px 0 4px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0}
+.lead{color:var(--mute);margin:0 0 14px;font-size:15px}
+.slot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:16px 0;border-top:1px solid var(--line);position:relative}
+.slot.done{opacity:.45}
+.slot.now{background:var(--y);margin-inline:-12px;padding-inline:12px;border-radius:12px;border-top-color:transparent}
+.t{font-weight:900;font-size:20px;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--g)}
+.t small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
+.slot h3{font-size:18px;line-height:1.35}
+.slot ul{margin:6px 0 0;padding-left:18px;font-size:15.5px}
+.slot li{margin:3px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:700;padding:8px 14px;min-height:40px;border-radius:10px;border:1.5px solid var(--g);color:var(--g);background:transparent;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--g);color:#fff}
+.btn.red{border-color:var(--r);color:var(--r)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--r);color:#fff;margin-left:4px;vertical-align:2px}
+.nowtag{display:none;font-size:13px;font-weight:700;color:var(--yk)}
+.slot.now .nowtag{display:block}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.card p{margin:6px 0 0;font-size:15.5px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:15.5px}
+.meta{color:var(--mute);font-size:14px;margin-top:4px}
+.kind{font-size:13px;font-weight:700;color:var(--g)}
+.warn{background:var(--y);color:var(--ink);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.warn b{color:var(--yk)}
+.check{list-style:none;padding:0;margin:0}
+.check li{border-top:1px solid var(--line)}
+.check label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--g);margin-top:3px}
+.check b{display:block}
+.check span span{display:block;color:var(--mute);font-size:14.5px}
+.check input:checked+span{opacity:.5;text-decoration:line-through}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:10px;background:var(--soft);border-radius:14px;padding:14px}
+.calc label{font-size:13px;color:var(--mute);display:block}
+.calc input{width:100%;font:inherit;font-size:22px;font-weight:700;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.calc .eq{font-size:22px;padding-bottom:10px;color:var(--mute)}
+.rate{font-size:13px;color:var(--mute);margin-top:6px}
+.rate input{width:70px;font:inherit;font-size:14px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{color:var(--mute);font-size:13px;padding-block:20px 40px;border-top:1px solid var(--line)}
+@media(max-width:420px){.t{font-size:18px}.calc{grid-template-columns:1fr}.calc .eq{display:none}.tabs button{padding:8px 10px}}
+@media(prefers-reduced-motion:no-preference){.ferry{animation:sail 18s linear infinite}}
+@keyframes sail{from{transform:translateX(-60px)}to{transform:translateX(110%)}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>香港自由行手冊</h1>
+  <p class="sub">2026/12/11（五）– 12/13（日）· 3 天 2 夜 · 尖沙咀 1 晚＋迪士尼 1 晚</p>
+  <div class="chips"><span class="chip">我們一家 2 大 2 小（7 歲、5 歲）</span><span class="chip">朋友 2 大</span><span class="chip">共 6 人</span></div>
+  <div class="sky" id="sky" aria-label="當日路線"></div>
+</header>
+</div>
+
+<nav><div class="wrap tabs" role="tablist">
+  <button role="tab" data-t="d1" aria-selected="true">Day 1<small>12/11 尖沙咀</small></button>
+  <button role="tab" data-t="d2" aria-selected="false">Day 2<small>12/12 迪士尼</small></button>
+  <button role="tab" data-t="d3" aria-selected="false">Day 3<small>12/13 返台</small></button>
+  <button role="tab" data-t="food" aria-selected="false">美食<small>口袋名單</small></button>
+  <button role="tab" data-t="prep" aria-selected="false">準備<small>清單・八達通</small></button>
+  <button role="tab" data-t="tips" aria-selected="false">注意<small>換算</small></button>
+</div></nav>
+
+<main class="wrap">
+<section id="d1">
+  <h2>12/11（五）機場 → 東涌 → 尖沙咀</h2>
+  <p class="lead">點時段可標記「完成」。當天打開會自動標出現在的時段。</p>
+  <div class="slots" data-d="d1"></div>
+</section>
+
+<section id="d2" hidden>
+  <h2>12/12（六）轉往迪士尼，玩一整天</h2>
+  <p class="lead">住 <b>迪士尼探索家度假酒店</b>（Disney Explorers Lodge）。週六人多，熱門設施建議一開園先衝。</p>
+  <div class="slots" data-d="d2"></div>
+  <div class="card"><div class="kind">迪士尼小抄</div><h3>帶 5、7 歲小孩玩迪士尼</h3>
+   <ul>
+    <li>下載<b>香港迪士尼樂園 App</b>：看等候時間、表演時間、地圖，也可加購尊享卡（Premier Access）</li>
+    <li><b>魔雪奇緣世界</b>（Frozen 園區）、玩具總動員大本營、小小世界、米奇幻想曲，適合這個年紀</li>
+    <li>刺激設施有<b>身高限制</b>，5 歲小孩可能不到；大人可用<b>替換輪候</b>（Rider Switch）輪流搭</li>
+    <li>聖誕期間有限定裝飾與遊行，晚上城堡煙火秀時間以 App 為準</li>
+    <li>飯店有免費接駁巴士往返樂園與三間迪士尼酒店</li>
+   </ul></div>
+</section>
+
+<section id="d3" hidden>
+  <h2>12/13（日）迪士尼早餐 → 機場返台</h2>
+  <p class="lead">最晚 <b>17:00 抵達機場</b>，往回推算 15:45 從迪士尼出發。</p>
+  <div class="warn" id="bf"><b>早餐券是哪一間？</b>香港迪士尼最有名的是兩間「卡通人物早餐」，看早餐券上的餐廳名稱對一下：
+   <ul style="margin:6px 0 0;padding-left:18px">
+    <li><b>米奇廚師餐廳 Chef Mickey</b>（好萊塢酒店）：最常被推薦，米奇和朋友會到桌邊合照</li>
+    <li><b>晨曦花園餐廳 Enchanted Garden</b>（迪士尼樂園酒店）：花園主題，也有卡通人物見面</li>
+   </ul>
+   <p style="margin:6px 0 0">如果是探索家酒店自己的早餐，則為 <b>Chart Room Cafe</b> 或 <b>龍堡國際 Dragon Wind</b>。三間酒店之間可搭免費接駁巴士。</p></div>
+  <div class="slots" data-d="d3"></div>
+</section>
+
+<section id="food" hidden>
+  <h2>美食口袋名單</h2>
+  <p class="lead">群組分享的店家＋行程中的餐廳，全部在尖沙咀步行範圍。</p>
+  <div id="foods"></div>
+  <div class="warn"><b>帶小孩注意：</b>Eyebar、Bar Lemna 是酒吧／餐酒館，帶 5、7 歲小孩入座前先問店家是否接待兒童，或安排大人輪流去。</div>
+</section>
+
+<section id="prep" hidden>
+  <h2>出發前要準備</h2>
+  <p class="lead">勾選會記在這支手機上。</p>
+  <ul class="check" id="prepList"></ul>
+
+  <h2 style="margin-top:28px">交通卡：八達通怎麼買</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>誰</th><th>建議</th><th>大約費用</th></tr></thead>
+    <tbody>
+      <tr><td>大人</td><td>iPhone／Apple Watch 的 Apple 錢包可直接加「八達通」卡，用信用卡儲值；或機場買實體卡</td><td class="n">儲值自訂</td></tr>
+      <tr><td>小孩 7、5 歲</td><td>要買<b>小童八達通</b>（3–11 歲），搭車約半價。在機場客務中心或港鐵站客務中心買</td><td class="n">約 HK$70／張</td></tr>
+      <tr><td>備案</td><td>港鐵閘口可直接感應 Visa／Mastercard 信用卡（大人票價）；巴士多數也可</td><td class="n">—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">小童八達通含押金，Day 3 在機場的港鐵客務中心退卡退餘額。實際售價以現場為準。</p>
+</section>
+
+<section id="tips" hidden>
+  <h2>注意事項</h2>
+  <div id="tipList"></div>
+  <h2 style="margin-top:24px">港幣換算</h2>
+  <div class="calc">
+    <div><label for="hkd">港幣 HK$</label><input id="hkd" type="number" inputmode="decimal" value="100"></div>
+    <div class="eq">=</div>
+    <div><label for="twd">台幣 NT$</label><input id="twd" type="number" inputmode="decimal"></div>
+  </div>
+  <p class="rate">匯率 1 HKD ≈ <input id="rate" type="number" step="0.01" value="4.10"> TWD（約略值，可自行修改）</p>
+</section>
+</main>
+
+<div class="wrap"><footer>店家、樂園營業時間與價格請以當日官方資訊、App 或 Google 地圖為準。標「補充建議」的時段是依行程推算，可再調整。</footer></div>
+
+<script>
+{
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem('hk26')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('hk26',JSON.stringify(store))}catch(e){}};
+const HOTEL='香港金域假日酒店 Holiday Inn Golden Mile', LODGE='迪士尼探索家度假酒店 Disney Explorers Lodge';
+const SUG='（補充建議，可依實際調整）';
+
+const days={
+ d1:{date:11,stops:['機場','東薈城','尖沙咀','星光大道','妹記','2號碼頭'],slots:[
+ {s:'11:00',e:'12:15',h:'抵達香港機場 → 東薈城寄放行李',b:['<b>交通：</b>入境領行李後搭 <b>S1 或 S56 巴士</b> 到終點「東涌站／東薈城」，約 10–15 分鐘，大人八達通 HK$3.7（小孩半價）','或搭計程車約 HK$45–55；6 人需分 <b>2 台</b>','<b>寄行李：</b>東薈城 <b>B2 或 B3</b> 智慧儲物櫃，大櫃約 HK$20–25／2 小時；客滿可改寄旁邊 KJ Lockers','小孩的小童八達通可在機場客務中心先買好'],m:[['東薈城','東薈城名店倉 Citygate Outlets']]},
+ {s:'12:15',e:'15:30',h:'東薈城名店倉：午餐＋逛街',b:['<b>午餐選擇：</b>添好運、樂天皇朝、稻成京川滬、日本橋海鮮丼 つじ半、食代館 Food Opera','<b>旅客優惠：</b>帶護照到客服中心，或用 TAIKOO+ App 註冊 <b>CLUB CG 旅客禮遇</b>領電子現金券'],m:[['東薈城','東薈城名店倉 Citygate Outlets']]},
+ {s:'15:30',e:'16:30',h:'港鐵到尖沙咀 → 飯店入住',b:['領回行李，從<b>港鐵東涌站</b>搭東涌線到「荔景站」，跨月台轉<b>荃灣線</b>直達「尖沙咀站」，約 35–40 分鐘','步行 2 分鐘到 <b>香港金域假日酒店</b>（彌敦道 50 號）辦入住、放戰利品'],m:[['酒店',HOTEL]]},
+ {s:'16:45',e:'18:15',h:'星光大道日落 → 尖沙咀 3D 光影表演',b:['往南步行約 8–10 分鐘到海濱長廊','<b>17:40</b> 維港夕陽、<b>18:00</b> 港島亮燈','走到旁邊<b>香港文化中心觀景台</b>，免費看 <b>18:00</b>「香港冬日小鎮・尖沙咀 3D 光影表演」'],m:[['星光大道','尖沙咀星光大道'],['文化中心','香港文化中心']]},
+ {s:'18:30',e:'20:00',h:'晚餐＋喝酒：妹記大排檔（尖沙咀店）',tag:'只收現金',b:['步行 8 分鐘回<b>金馬倫道 5 號太興廣場 3 樓</b>','建議先致電預約 18:30：<b>+852 2721 2123</b>','必點：脆皮豬手、黑椒薯仔牛柳粒，配「戰鬥碗」生啤','<b>僅收港幣現金</b>'],m:[['妹記','妹記大排檔 尖沙咀 金馬倫道5號']],tel:'+85227212123'},
+ {s:'20:30',e:'21:15',h:'維港夜遊：夢幻摘星之旅',b:['餐後散步到<b>尖沙咀公眾 2 號碼頭</b>登船，<b>務必提前 15 分鐘報到</b>','預訂一般維港夜景班次即可','360 度露天飛橋吹風看聖誕燈飾，船員幫拍免費合照','海上風大，小孩記得加外套'],m:[['2 號碼頭','尖沙咀公眾碼頭2號']]},
+ {s:'21:15',e:'',h:'散步回飯店休息',b:['碼頭步行回彌敦道約 15 分鐘；小孩累了可搭計程車（2 台）','大人想續攤：Eyebar（iSQUARE 30 樓）離飯店步行 3 分鐘'],m:[['酒店',HOTEL]],note:SUG}
+ ]},
+ d2:{date:12,stops:['尖沙咀','探索家酒店','樂園','城堡煙火','回酒店'],slots:[
+ {s:'08:00',e:'09:15',h:'尖沙咀早餐 → 退房',b:['樂意點心（尖東站 L5 附近）或飯店附近茶餐廳','退房，行李全部帶走'],m:[['樂意點心','樂意點心 尖沙咀']],note:SUG},
+ {s:'09:15',e:'10:15',h:'前往迪士尼探索家度假酒店',b:['<b>建議：</b>帶行李＋小孩，搭 <b>2 台計程車</b>直達探索家酒店，約 35–45 分鐘，每台約 HK$250–350','<b>港鐵：</b>尖沙咀 → 荃灣線到「荔景」→ 東涌線到「欣澳」→ 迪士尼線到「迪士尼站」，約 50 分鐘、轉 2 次，再轉飯店接駁巴士','計程車請司機開到「迪士尼探索家度假酒店」，不是樂園門口'],m:[['探索家酒店',LODGE]],note:SUG},
+ {s:'10:15',e:'10:45',h:'飯店寄行李 → 搭接駁巴士進樂園',b:['入住時間通常 15:00，先在櫃台<b>寄放行李</b>、登記入住資料','搭飯店<b>免費接駁巴士</b>到樂園門口'],m:[['探索家酒店',LODGE]]},
+ {s:'10:45',e:'20:30',h:'香港迪士尼樂園：第一天',b:['一進園先排最想玩的熱門設施（魔雪奇緣世界等）','午餐在園內，避開 12:00–13:00 尖峰','下午小孩累可回飯店休息，傍晚再進園','晚上<b>城堡煙火秀</b>，時間以 App 為準，提早 30 分鐘卡位'],m:[['樂園','香港迪士尼樂園 Hong Kong Disneyland']],note:SUG},
+ {s:'20:30',e:'',h:'回探索家酒店辦入住、休息',b:['搭接駁巴士回飯店，領行李入房','早點睡，明早有迪士尼早餐'],m:[['探索家酒店',LODGE]]}
+ ]},
+ d3:{date:13,stops:['迪士尼早餐','樂園','退房','機場'],slots:[
+ {s:'08:00',e:'09:30',h:'迪士尼卡通人物早餐',tag:'帶早餐券',b:['依早餐券上的<b>餐廳與時間</b>前往（見上方黃框）','米奇廚師餐廳在好萊塢酒店、晨曦花園在迪士尼樂園酒店，從探索家搭接駁巴士約 5–10 分鐘','卡通人物會輪流到桌邊，準備好手機拍照、小孩簽名本'],m:[['米奇廚師','Chef Mickey Hollywood Hotel Hong Kong Disneyland'],['晨曦花園','Enchanted Garden Disneyland Hotel Hong Kong']],note:'早餐時間以券上預約時段為準'},
+ {s:'09:30',e:'11:00',h:'回飯店退房、寄行李',b:['退房時間通常 11:00，退房後行李寄放櫃台','請櫃台幫忙<b>預約 15:45 的 2 台計程車</b>往機場'],m:[['探索家酒店',LODGE]],note:SUG},
+ {s:'11:00',e:'15:00',h:'樂園第二天（如有買 2 日票）',b:['補玩昨天沒排到的設施、買紀念品','午餐在園內或飯店','<b>15:00 前離園</b>，不要拖'],m:[['樂園','香港迪士尼樂園 Hong Kong Disneyland']],note:'如果沒有第二天門票，可改在飯店園區、迪士尼湖濱公園散步'},
+ {s:'15:00',e:'15:45',h:'回飯店領行李',b:['搭接駁巴士回探索家酒店','領行李、上廁所、小孩換舒服衣服'],m:[['探索家酒店',LODGE]]},
+ {s:'15:45',e:'16:15',h:'計程車到香港機場',b:['<b>2 台計程車</b>，約 20–25 分鐘，每台約 HK$150–220','備案：迪士尼站 → 欣澳 → 東涌，再搭 S1 巴士到機場，約 50 分鐘'],m:[['香港機場','香港國際機場 一號客運大樓']],note:SUG},
+ {s:'16:15',e:'17:00',h:'抵達機場、報到',tag:'17:00 前',b:['最晚 <b>17:00 抵達</b>，到航空公司櫃台報到','到機場港鐵客務中心<b>退小童八達通</b>，取回押金和餘額','剩下的港幣可在機場便利店、餐廳花掉'],m:[['香港機場','香港國際機場 一號客運大樓']]}
+ ]}
+};
+const toMin=t=>{const[a,b]=t.split(':');return +a*60+ +b};
+const hk=new Date(Date.now()+(new Date().getTimezoneOffset()+480)*60000);
+const nowM=hk.getHours()*60+hk.getMinutes();
+document.querySelectorAll('.slots').forEach(box=>{
+ const d=box.dataset.d,day=days[d];
+ const isDay=hk.getFullYear()==2026&&hk.getMonth()==11&&hk.getDate()==day.date;
+ box.innerHTML=day.slots.map((x,i)=>{
+  const k=d+'s'+i,now=isDay&&nowM>=toMin(x.s)&&nowM<(x.e?toMin(x.e):1440),done=store[k];
+  return `<div class="slot${now?' now':''}${done?' done':''}">
+  <div class="t">${x.s}<small>${x.e?'– '+x.e:'之後'}</small></div>
+  <div><span class="nowtag">● 現在這個時段</span><h3>${x.h}${x.tag?`<span class="tag">${x.tag}</span>`:''}</h3>
+  <ul>${x.b.map(l=>`<li>${l}</li>`).join('')}</ul>${x.note?`<p class="meta">${x.note}</p>`:''}
+  <div class="acts">${x.m.map(([n,q])=>`<a class="btn" href="${gm(q)}" target="_blank" rel="noopener">地圖：${n}</a>`).join('')}${x.tel?`<a class="btn red" href="tel:${x.tel}">撥號訂位</a>`:''}
+  <button class="btn fill" data-done="${k}">${done?'取消完成':'標記完成'}</button></div></div></div>`}).join('');
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-done]');if(!b)return;const k=b.dataset.done;
+  store[k]=!store[k];save();b.closest('.slot').classList.toggle('done',store[k]);b.textContent=store[k]?'取消完成':'標記完成'});
+});
+
+const foods=[
+ {n:'樂意點心',k:'港式點心',a:'尖沙咀漢口道一帶，尖東站 L5 出口步行約 2 分鐘',d:'尖沙咀人氣點心店，常排隊；可排在 Day 2 早餐。',q:'樂意點心 尖沙咀',src:'https://share.google/SUjLxiuukg5lVMDdV'},
+ {n:'全滿記火鍋',k:'港式火鍋',a:'尖沙咀（食評提及位於重慶大廈地庫）',d:'招牌沙嗲湯底；特殊海鮮需提前約 2 天預訂。',q:'全滿記火鍋 尖沙咀',src:'https://share.google/J1ucA9Li3zocDnFFB'},
+ {n:'滬江飯店',k:'上海菜',a:'出發前請用地圖確認分店位置',d:'群組分享的上海菜館，地址未能自動查到，點地圖查看。',q:'滬江飯店 香港',src:'https://share.google/l5FVIzuSdXzbOGk1F'},
+ {n:'妹記大排檔（尖沙咀店）',k:'大排檔・Day 1 晚餐',a:'金馬倫道 5 號太興廣場 3 樓',d:'脆皮豬手、黑椒薯仔牛柳粒、戰鬥碗生啤。只收現金。電話 +852 2721 2123。',q:'妹記大排檔 尖沙咀 金馬倫道5號'},
+ {n:'Bar Lemna（Lemna of The Alchemist）',k:'餐酒館・酒吧',a:'梳士巴利道 10 號 香港文化中心 地下',d:'就在 3D 光影表演旁。官方資料：餐廳 11:00–22:45；酒吧週日至週四 15:00–23:45，週五六時間請先確認。電話 +852 2178 3668。',q:'Lemna of The Alchemist 香港文化中心',src:'https://maps.app.goo.gl/22idNRXUWQHWKS8r7'},
+ {n:'Eyebar',k:'高空景觀酒吧',a:'彌敦道 63 號 iSQUARE 國際廣場 30 樓',d:'俯瞰維港夜景，離飯店步行約 3 分鐘，適合小孩睡後大人續攤。',q:'Eyebar iSQUARE 尖沙咀',src:'https://maps.app.goo.gl/Rpc32EeoJegziXzC6'},
+ {n:'米奇廚師餐廳 Chef Mickey',k:'迪士尼・Day 3 早餐候選',a:'香港迪士尼好萊塢酒店',d:'卡通人物自助餐，米奇和朋友到桌邊互動，最常被推薦。',q:'Chef Mickey Hollywood Hotel Hong Kong Disneyland'},
+ {n:'晨曦花園餐廳 Enchanted Garden',k:'迪士尼・Day 3 早餐候選',a:'香港迪士尼樂園酒店',d:'花園主題自助餐，有卡通人物見面。',q:'Enchanted Garden Disneyland Hotel Hong Kong'}
+];
+document.getElementById('foods').innerHTML=foods.map(f=>`<div class="card"><div class="kind">${esc(f.k)}</div><h3>${esc(f.n)}</h3><div class="meta">${esc(f.a)}</div><p>${esc(f.d)}</p>
+ <div class="acts"><a class="btn fill" href="${gm(f.q)}" target="_blank" rel="noopener">開地圖</a>${f.src?`<a class="btn" href="${f.src}" target="_blank" rel="noopener">群組原連結</a>`:''}</div></div>`).join('');
+
+const prep=[
+ ['入境登記','台灣居民赴港需先申請「網上預辦入境登記」（免費），<b>每人各自申請，小孩也要</b>，結果截圖或列印帶著'],
+ ['台胞證／護照','依入境登記使用的證件攜帶，效期確認'],
+ ['八達通','大人用手機加卡；小孩到機場客務中心買小童八達通'],
+ ['港幣現金','妹記只收現金，建議每家帶 HK$1,500–2,000 現金備用'],
+ ['預約妹記 12/11 18:30','電話 +852 2721 2123，6 人（2 位小孩）'],
+ ['預訂維港夜遊船票','夢幻摘星之旅一般夜景班次，20:30 前後'],
+ ['迪士尼門票','確認張數、日期（12/12、12/13）、小童票；電子票存在手機'],
+ ['探索家酒店訂房確認','房間人數、入住 12/12、退房 12/13'],
+ ['迪士尼早餐券','確認餐廳名稱與預約時段，截圖存好'],
+ ['香港迪士尼樂園 App','先下載、登入、綁定門票'],
+ ['回程航班','確認起飛時間；17:00 前到機場'],
+ ['網路 eSIM／漫遊','6 人至少 2–3 支手機有網路，方便分頭找路'],
+ ['英式轉接頭','香港插座為英式三孔（G 型），220V'],
+ ['TAIKOO+ App','先下載註冊，東薈城領 CLUB CG 旅客現金券'],
+ ['小孩用品','外套、水壺、零食、迪士尼走很多路，推車或背帶']
+];
+document.getElementById('prepList').innerHTML=prep.map(([b,t],i)=>`<li><label><input type="checkbox" id="p${i}" ${store['p'+i]?'checked':''}><span><b>${b}</b><span>${t}</span></span></label></li>`).join('');
+document.getElementById('prepList').addEventListener('change',e=>{store[e.target.id]=e.target.checked;save()});
+
+const tips=[
+ ['人多交通','計程車一台最多 4–5 人，6 人請分 2 台；搭港鐵、巴士較省心。'],
+ ['小孩車資','3 歲以下免費；3–11 歲小童票約半價，記得用小童八達通。'],
+ ['天氣','12 月約 15–22°C，白天舒服、晚上與海上偏涼，帶薄外套。'],
+ ['現金與支付','多數商場、迪士尼可刷卡或 Apple Pay；大排檔、小店常只收現金。'],
+ ['行李寄放','Day 1 東涌儲物櫃可能客滿，備案 KJ Lockers；Day 2、3 行李都寄在探索家酒店櫃台。'],
+ ['回程時間','17:00 要到機場，15:00 一定要離開樂園；週日下午計程車可能較難叫，請飯店先預約。'],
+ ['走散預案','先約定集合點，小孩口袋放一張寫有大人香港電話與飯店名的卡片；迪士尼走失可找任何園區工作人員。'],
+ ['過馬路','香港靠左行駛，過馬路先看右邊。'],
+ ['緊急電話','報警／救護 999；台北經濟文化辦事處（香港）可協助急難事項。']
+];
+document.getElementById('tipList').innerHTML=tips.map(([h,t])=>`<div class="card"><h3>${h}</h3><p>${t}</p></div>`).join('');
+
+const hkd=document.getElementById('hkd'),twd=document.getElementById('twd'),rate=document.getElementById('rate');
+const f1=()=>{twd.value=hkd.value===''?'':Math.round(hkd.value*rate.value)};
+const f2=()=>{hkd.value=twd.value===''?'':(twd.value/rate.value).toFixed(1)};
+hkd.addEventListener('input',f1);rate.addEventListener('input',f1);twd.addEventListener('input',f2);f1();
+
+const sky=document.getElementById('sky');
+const ids=['d1','d2','d3','food','prep','tips'];
+let stops=days.d1.stops;
+const drawSky=()=>{const W=sky.clientWidth,H=sky.clientHeight;let s=7,rnd=()=>(s=s*16807%2147483647)/2147483647;
+ let b='';const base=H*0.52;
+ for(let x=0;x<W;){const w=14+rnd()*26,h=18+rnd()*60*(x>W*.55&&x<W*.75?1.6:1);b+=`<rect x="${x}" y="${base-h}" width="${w}" height="${h+2}" fill="#0a4f39"/>`;
+  for(let wy=base-h+6;wy<base-4;wy+=8)for(let wx=x+3;wx<x+w-4;wx+=6)if(rnd()>.55)b+=`<rect x="${wx}" y="${wy}" width="2.5" height="3" fill="#ffe7a3" opacity=".85"/>`;x+=w+2}
+ const pad=26,step=(W-pad*2)/(stops.length-1),ry=H*0.78;
+ let r=`<line x1="${pad}" y1="${ry}" x2="${W-pad}" y2="${ry}" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+ stops.forEach((n,i)=>{const x=pad+i*step,last=i==stops.length-1;r+=`<circle cx="${x}" cy="${ry}" r="7" fill="${last?'#d8262f':'#fff'}" stroke="#0c6b4c" stroke-width="3"/><text x="${x}" y="${ry+24}" text-anchor="${i==0?'start':last?'end':'middle'}" font-size="${W<420?12:13}" font-weight="700" fill="#fff">${W<380&&stops.length>5&&i%2&&!last?'':n}</text>`});
+ sky.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a65a"/><stop offset="1" stop-color="#e86a5a"/></linearGradient><linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c6b4c"/><stop offset="1" stop-color="#084a35"/></linearGradient></defs>
+ <rect width="${W}" height="${base}" fill="url(#sk)"/><circle cx="${W*.18}" cy="${base-8}" r="22" fill="#ffd27a"/>
+ <path d="M0 ${base} L${W*.1} ${base-34} L${W*.25} ${base-14} L${W*.4} ${base-46} L${W*.6} ${base-20} L${W*.85} ${base-40} L${W} ${base-18} V${base} Z" fill="#c45a4f" opacity=".55"/>
+ ${b}<rect y="${base}" width="${W}" height="${H-base}" fill="url(#wa)"/>
+ <g class="ferry"><path d="M10 ${base+16} h46 l-6 9 h-34 z" fill="#fff"/><rect x="20" y="${base+8}" width="26" height="8" fill="#0c6b4c" stroke="#fff" stroke-width="1.5"/></g>${r}</svg>`};
+const skyRO=new ResizeObserver(drawSky);skyRO.observe(sky);
+
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=id=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t==id));ids.forEach(s=>document.getElementById(s).hidden=s!=id);
+ if(days[id]){stops=days[id].stops;drawSky()}};
+tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.t);history.replaceState(null,'','#'+b.dataset.t);window.scrollTo({top:0})}));
+const fromHash=()=>{const h=location.hash.slice(1);if(ids.includes(h))return show(h);
+ if(hk.getFullYear()==2026&&hk.getMonth()==11){const d=hk.getDate();if(d==12)show('d2');if(d==13)show('d3')}};
+fromHash();addEventListener('hashchange',fromHash);
+}
+</script>
