@@ -1,0 +1,50 @@
+
+name: Deploy Static Website to GitHub Pages
+
+on:
+  # Push 到 main 時自動部署
+  push:
+    branches:
+      - main
+
+  # 支援手動觸發
+  workflow_dispatch:
+
+# GitHub Pages 部署權限
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 避免同時執行多個部署
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # 1. 取得 Repository 原始碼
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. 設定 GitHub Pages
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # 3. 將 Repository 根目錄打包
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      # 4. 部署至 GitHub Pages
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
