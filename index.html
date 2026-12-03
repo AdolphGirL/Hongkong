@@ -99,6 +99,12 @@ footer{color:var(--mute);font-size:13px;padding-block:20px 40px;border-top:1px s
 .ride .alt{color:var(--mute)}
 .ride .alt strong{color:var(--yk)}
 .mode{font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;border:1.5px solid var(--line);color:var(--mute)}
+.fac{margin:8px 0 0;font-size:15px;line-height:1.5}
+.fac .mode{margin-right:6px;white-space:nowrap;color:var(--g);border-color:var(--g)}
+.fac .mode.sm{color:var(--mute);border-color:var(--mute)}
+.near{margin:0 0 14px}
+details.swap ul{margin:0 0 12px;padding-left:18px;font-size:15px}
+details.swap .acts{margin:0 0 14px}
 .mode.card{margin:0;padding:1px 8px;border-radius:6px;background:var(--r);border-color:var(--r);color:light-dark(#fff,#2a0507)}
 .ride button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--g);background:transparent;color:var(--g);font:700 14px/1 inherit;font-family:inherit;cursor:pointer;align-self:center}
 .ride.on button{background:var(--g);color:var(--on)}
@@ -147,6 +153,7 @@ nav{margin-top:8px}
 <section id="d1">
   <h2>12/11（五）機場 → 東涌 → 尖沙咀</h2>
   <p class="lead">點時段可標記「完成」。當天打開會自動標出現在的時段。</p>
+  <div class="acts near"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%85%AC%E5%BB%81" target="_blank" rel="noopener">急著找廁所：開地圖找最近的</a></div>
   <div class="slots" data-d="d1"></div>
 </section>
 
@@ -157,6 +164,8 @@ nav{margin-top:8px}
   <details class="swap"><summary>卡的日期是 12/13？改用這個順序</summary>
    <p><b>12/12 不用卡：</b>雪嶺滑雪橇 → 小熊維尼 → 午餐 → 魔法書房 13:45 → 玩具兵團跳降傘 → 巡遊 16:45 → 獅子王 18:45 → 煙火 21:00</p>
    <p><b>12/13 用卡（10:00–15:00）：</b>魔雪奇幻之旅 → 米奇幻想曲 → 小小世界 → 星戰 → 鐵甲奇俠 → 蟻俠 → 午餐 → 迷離大宅 → 灰熊山礦車</p></details>
+  <div class="acts near"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%85%AC%E5%BB%81" target="_blank" rel="noopener">急著找廁所：開地圖找最近的</a></div>
+  <div data-smoke></div>
   <div class="slots" data-d="d2"></div>
   <div class="card"><h3>樂園小抄</h3>
    <ul>
@@ -172,6 +181,8 @@ nav{margin-top:8px}
   <p class="lead">最晚 <b>17:00 抵達機場</b>，往回推算 15:45 從迪士尼出發。</p>
   <div class="warn" id="bf"><b>早餐券最可能是「雲龍軒 Dragon Wind」</b>，就在探索家酒店裡，自助早餐 7:30–11:00，米奇和朋友會來互動。請對一下券上的餐廳名稱。
    <p style="margin:6px 0 0">若券上寫的是<b>翠樂庭</b>（迪士尼樂園酒店），官網公告該酒店 2026/10/12 起暫停營業，請盡快聯絡購買處。</p></div>
+  <div class="acts near"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%85%AC%E5%BB%81" target="_blank" rel="noopener">急著找廁所：開地圖找最近的</a></div>
+  <div data-smoke></div>
   <div class="slots" data-d="d3"></div>
 </section>
 
@@ -297,9 +308,18 @@ const plans={
   ['13:50','森林河流之旅','queue','探險世界，沒有身高限制。','超過 30 分鐘就跳過，直接買紀念品。'],
   ['14:25','買紀念品','rest','小鎮大街，就在出口旁。15:00 出園。','結帳排太長就算了，機場也有伴手禮可買。']]
 };
+// nearest park restroom per stop (official list, matched by map position)
+const F='，有家庭廁所',wcs={
+ '蟻俠與黃蜂女：擊戰特攻！':'科技館禮品店旁'+F,'鐵甲奇俠飛行之旅':'科技館禮品店旁'+F,'星戰極速穿梭':'太空驛站附近',
+ '迪士尼魔法書房':'故事劇場旁'+F,'米奇幻想曲':'皇室宴會廳旁','小小世界':'故事劇場旁'+F,'魔雪奇幻之旅':'阿德爾港畔餐廳'+F,
+ '玩具兵團跳降傘':'安仔玩具箱旁'+F,'迷離大宅':'大冒險家餐廳旁'+F,'灰熊山極速礦車':'幸運黃金石小食亭'+F,'獅子王慶典':'布教授商店旁',
+ '晚餐':'皇室宴會廳旁，或市鎮會堂附近','迪士尼星夢光影之旅':'市鎮會堂附近，占位前先去','午餐':'皇室宴會廳旁',
+ '雪嶺滑雪橇':'森林小天地旁'+F,'小熊維尼歷險之旅':'笑匠歡宴坊附近','小飛象旋轉世界':'皇室宴會廳旁','森林小天地':'就在旁邊'+F,
+ '迪士尼好友巡遊派對':'故事劇場旁'+F,'森林河流之旅':'布教授商店旁','買紀念品':'市鎮會堂附近，或出口的正門旁'},
+ sms={'迪士尼魔法書房':'劇場對面，巡遊路線旁','迷離大宅':'大冒險家餐廳右邊，洗手間旁','迪士尼好友巡遊派對':'故事劇場對面，巡遊路線旁'};
 const planHtml=id=>{const p=plans[id],n=p.filter(r=>r[2]=='card').length;
  return `<div class="plan">${n?`<div class="count"><span>尊享卡已用</span><span data-count="${id}"></span></div>`:''}${p.map((r,i)=>{const k='r:'+id+r[1],on=!!store[k];
- return `<div class="ride${on?' on':''}"><div><div class="top"><span>${i+1}. ${r[0]}</span><span class="mode ${r[2]}">${modes[r[2]]}</span></div><b>${r[1]}</b><p>${r[3]}</p><p class="alt"><strong>備案：</strong>${r[4]}</p></div><button data-ride="${k}" aria-pressed="${on}" aria-label="${r[1]} 玩了">玩了</button></div>`}).join('')}</div>`};
+ return `<div class="ride${on?' on':''}"><div><div class="top"><span>${i+1}. ${r[0]}</span><span class="mode ${r[2]}">${modes[r[2]]}</span></div><b>${r[1]}</b><p>${r[3]}</p><p class="alt"><strong>備案：</strong>${r[4]}</p>${facHtml(wcs[r[1]],sms[r[1]])}</div><button data-ride="${k}" aria-pressed="${on}" aria-label="${r[1]} 玩了">玩了</button></div>`}).join('')}</div>`};
 const countCards=()=>document.querySelectorAll('[data-count]').forEach(c=>{const l=plans[c.dataset.count].filter(r=>r[2]=='card');c.textContent=l.filter(r=>store['r:'+c.dataset.count+r[1]]).length+' / '+l.length});
 
 const days={
@@ -328,6 +348,35 @@ const days={
  {s:'16:15',e:'17:00',h:'抵達機場、報到',tag:'17:00 前',b:['最晚 <b>17:00 抵達</b>，到航空公司櫃台報到','到機場港鐵客務中心<b>退小童八達通</b>，取回押金和餘額','剩下的港幣可在機場便利店、餐廳花掉'],m:[['香港機場','香港國際機場 一號客運大樓']]}
  ]}
 };
+// day + start time: [toilet, smoking, extra map buttons]
+const fac={
+ 'd1 11:00':['下飛機後沿途和入境大廳都有。巴士上沒有，上車前先去。','入境前只有中場客運廊有，在 209、212 號抵港閘口附近。'],
+ 'd1 12:15':['商場內就有。備用：東涌站旁的達東路公廁，有換尿布台。','',[['達東路公廁','達東路公廁 東涌']]],
+ 'd1 15:30':['<b>東涌站內沒有，離開商場前先去。</b>途中荔景站大堂有，尖沙咀站在 E 出口旁（閘外）。'],
+ 'd1 16:45':['星光大道旁的海濱花園公廁 24 小時開放；文化中心內也有。','',[['海濱花園公廁','尖沙咀海濱花園公廁']]],
+ 'd1 18:30':['餐廳沒有廁所時，去附近商場。iSQUARE（1、5、6 樓）和 K11 MUSEA（B2、B1、2、3 樓）還有育嬰室。'],
+ 'd1 20:15':['天星碼頭旁的公廁 24 小時開放，上船前先去。到了中環，海濱也有 24 小時公廁。','',[['天星碼頭公廁','尖沙咀碼頭廣場公廁'],['中環海濱公廁','中環海濱活動空間公廁']]],
+ 'd1 21:15':['沿海濱走回去，會再經過海濱花園公廁。'],
+ 'd2 08:00':['退房前先在房間上，小店不一定有廁所。'],
+ 'd2 09:15':['計程車要坐 35–45 分鐘，上車前先去。搭港鐵的話，荔景站大堂、欣澳站 3 號月台、迪士尼站 1 號月台都有。'],
+ 'd2 10:15':['飯店大廳先上，再搭接駁巴士。','出飯店大門右邊，接駁巴士站前面。'],
+ 'd2 10:45':['每項設施下面都標了最近的洗手間，大多有換尿布台。「家庭廁所」可以帶孩子一起進去。'],
+ 'd2 21:30':['煙火散場人很多，出園前先去市鎮會堂旁，或正門旁的洗手間。','出飯店大門右邊，接駁巴士站前面。'],
+ 'd3 07:30':['餐廳在飯店內，用飯店的洗手間。'],
+ 'd3 08:45':['退房前先在房間上。','出飯店大門右邊，接駁巴士站前面。'],
+ 'd3 09:30':['排隊進園前，先去正門旁的洗手間（有家庭廁所）。'],
+ 'd3 15:00':['上計程車前，先用飯店大廳的洗手間。','出飯店大門右邊，接駁巴士站前面。'],
+ 'd3 15:45':['車程約 20–25 分鐘。改搭港鐵的話，迪士尼站 1 號月台和欣澳站 3 號月台有。'],
+ 'd3 16:15':['報到大廳和安檢後都有。','官方列出的都在安檢後：202、218 號登機閘口附近，以及 13–21 號登機閘口附近。']
+};
+const facHtml=(w,k)=>(w?`<p class="fac"><span class="mode">廁所</span>${w}</p>`:'')+(k?`<p class="fac"><span class="mode sm">吸菸</span>${k}</p>`:'');
+document.querySelectorAll('[data-smoke]').forEach(b=>b.innerHTML=`<details class="swap"><summary>園內吸菸區：只有 2 處</summary><ul>
+ <li><b>幻想世界：</b>迪士尼故事劇場對面，巡遊路線旁</li>
+ <li><b>迷離莊園：</b>大冒險家餐廳右邊，洗手間旁</li>
+ <li><b>園外：</b>港鐵站走到樂園噴水池的路上，有菸灰缸的垃圾桶旁</li>
+ <li><b>探索家酒店：</b>出大門右邊，接駁巴士站前面</li></ul>
+ <div class="acts"><a class="btn" href="${gm('22.31389,114.04047')}" target="_blank" rel="noopener">地圖：幻想世界</a><a class="btn" href="${gm('大冒險家餐廳 香港迪士尼樂園')}" target="_blank" rel="noopener">地圖：迷離莊園</a></div>
+ <p>官方沒有公布位置，這是 2024–2025 年遊客整理的，找不到就問工作人員。其他地方和排隊時都禁菸，罰 HK$3,000。</p></details>`);
 const toMin=t=>{const[a,b]=t.split(':');return +a*60+ +b};
 const hk=new Date(Date.now()+(new Date().getTimezoneOffset()+480)*60000);
 const nowM=hk.getHours()*60+hk.getMinutes();
@@ -339,8 +388,8 @@ document.querySelectorAll('.slots').forEach(box=>{
   return `<div class="slot${now?' now':''}${done?' done':''}">
   <div class="t">${x.s}<small>${x.e?'– '+x.e:'之後'}</small></div>
   <div><span class="nowtag">● 現在這個時段</span><h3>${x.h}${x.tag?`<span class="tag">${x.tag}</span>`:''}</h3>
-  <ul>${x.b.map(l=>`<li>${l}</li>`).join('')}</ul>${x.note?`<p class="meta">${x.note}</p>`:''}
-  <div class="acts">${x.m.map(([n,q])=>`<a class="btn" href="${gm(q)}" target="_blank" rel="noopener">地圖：${n}</a>`).join('')}${x.tel?`<a class="btn red" href="tel:${x.tel}">撥號訂位</a>`:''}
+  <ul>${x.b.map(l=>`<li>${l}</li>`).join('')}</ul>${x.note?`<p class="meta">${x.note}</p>`:''}${facHtml(...(fac[d+' '+x.s]||[]))}
+  <div class="acts">${[...x.m,...((fac[d+' '+x.s]||[])[2]||[])].map(([n,q])=>`<a class="btn" href="${gm(q)}" target="_blank" rel="noopener">地圖：${n}</a>`).join('')}${x.tel?`<a class="btn red" href="tel:${x.tel}">撥號訂位</a>`:''}
   <button class="btn fill" data-done="${k}">${done?'取消完成':'標記完成'}</button></div></div>${x.opts?optHtml(x.opts):''}${x.plan?planHtml(x.plan):''}</div>`}).join('');
  box.addEventListener('click',e=>{const v=e.target.closest('[data-ride]');
   if(v){const k=v.dataset.ride,on=store[k]=!store[k];save();v.closest('.ride').classList.toggle('on',on);v.setAttribute('aria-pressed',on);countCards();return}
@@ -391,7 +440,9 @@ const prep=[
  ['TAIKOO+ App','先下載註冊，東薈城領 CLUB CG 旅客現金券'],
  ['小孩用品','外套、水壺、零食、迪士尼走很多路，推車或背帶'],
  ['尊享卡（快速通關）','確認有效日期、包含哪幾項，以及 3 歲以上是否每人都有一張'],
- ['量小孩身高','穿鞋量，對照 Day 2 的身高限制']
+ ['量小孩身高','穿鞋量，對照 Day 2 的身高限制'],
+ ['菸品（抽菸的人）','<b>電子菸、加熱菸不要帶</b>，帶在身上就會被罰；紙菸每人最多帶 19 支入境'],
+ ['上廁所用品','面紙、濕紙巾、乾洗手，小孩多帶一套褲子']
 ];
 document.getElementById('prepList').innerHTML=prep.map(([b,t],i)=>`<li><label><input type="checkbox" id="p${i}" ${store['p'+i]?'checked':''}><span><b>${b}</b><span>${t}</span></span></label></li>`).join('');
 document.getElementById('prepList').addEventListener('change',e=>{store[e.target.id]=e.target.checked;save()});
@@ -404,6 +455,7 @@ const tips=[
  ['行李寄放','Day 1 東涌儲物櫃可能客滿，備案 KJ Lockers；Day 2、3 行李都寄在探索家酒店櫃台。'],
  ['回程時間','17:00 要到機場，15:00 一定要離開樂園；週日下午計程車可能較難叫，請飯店先預約。'],
  ['走散預案','先約定集合點，小孩口袋放一張寫有大人香港電話與飯店名的卡片；迪士尼走失可找任何園區工作人員。'],
+ ['抽菸規定','電子菸和加熱菸不能帶進香港，在公眾地方帶著菸彈、菸支就罰 HK$3,000，遊客也一樣。紙菸每人（18 歲以上）免稅 19 支。排隊等車、等入園時也禁菸。'],
  ['過馬路','香港靠左行駛，過馬路先看右邊。'],
  ['緊急電話','報警／救護 999；台北經濟文化辦事處（香港）可協助急難事項。']
 ];
