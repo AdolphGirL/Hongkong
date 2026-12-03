@@ -88,6 +88,38 @@ footer{color:var(--mute);font-size:13px;padding-block:20px 40px;border-top:1px s
 .star{font-weight:900;color:var(--yk);white-space:nowrap}
 .opt .acts{flex-direction:column;margin:0}
 .opt .btn{justify-content:center;min-height:44px;white-space:nowrap}
+.plan{grid-column:1/-1;margin-top:12px}
+.count{display:flex;justify-content:space-between;gap:12px;background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:700}
+.ride{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.count+.ride{border-top:0}
+.ride.on>div{opacity:.45}
+.ride .top{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-weight:900;color:var(--g);font-variant-numeric:tabular-nums}
+.ride b{display:block;font-size:17px;line-height:1.35;margin-top:2px}
+.ride p{margin:3px 0 0;font-size:15px;line-height:1.5}
+.ride .alt{color:var(--mute)}
+.ride .alt strong{color:var(--yk)}
+.mode{font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;border:1.5px solid var(--line);color:var(--mute)}
+.mode.card{margin:0;padding:1px 8px;border-radius:6px;background:var(--r);border-color:var(--r);color:light-dark(#fff,#2a0507)}
+.ride button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--g);background:transparent;color:var(--g);font:700 14px/1 inherit;font-family:inherit;cursor:pointer;align-self:center}
+.ride.on button{background:var(--g);color:var(--on)}
+details.swap{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0}
+details.swap summary{font-weight:700;padding:13px 0;cursor:pointer}
+details.swap p{margin:0 0 12px;font-size:15px}
+@media(max-width:600px){
+header{padding-top:14px}
+h1{font-size:28px}
+h2{font-size:22px;line-height:1.3}
+.chips{display:none}
+.sky{height:128px;margin-top:10px}
+nav{margin-top:8px}
+.tabs{gap:0;padding:6px 10px;justify-content:space-between}
+.tabs button{padding:0 5px;font-size:14px;flex:0 0 auto}
+.tabs button small{display:none}
+.slot{grid-template-columns:minmax(0,1fr)}
+.t small{display:inline;margin-left:6px}
+.btn{min-height:44px}
+.rate input{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -95,7 +127,7 @@ footer{color:var(--mute);font-size:13px;padding-block:20px 40px;border-top:1px s
 <div class="wrap">
 <header>
   <h1>香港自由行手冊</h1>
-  <p class="sub">2026/12/11（五）– 12/13（日）· 3 天 2 夜 · 尖沙咀 1 晚＋迪士尼 1 晚</p>
+  <p class="sub">2026/12/11（五）到 12/13（日），3 天 2 夜</p>
   <div class="chips"><span class="chip">我們一家 2 大 2 小（7 歲、5 歲）</span><span class="chip">朋友 2 大</span><span class="chip">共 6 人</span></div>
   <div class="sky" id="sky" aria-label="當日路線"></div>
 </header>
@@ -120,15 +152,18 @@ footer{color:var(--mute);font-size:13px;padding-block:20px 40px;border-top:1px s
 
 <section id="d2" hidden>
   <h2>12/12（六）轉往迪士尼，玩一整天</h2>
-  <p class="lead">住 <b>迪士尼探索家度假酒店</b>（Disney Explorers Lodge）。週六人多，熱門設施建議一開園先衝。</p>
+  <p class="lead">樂園 10:00–21:00，煙火 21:00。住<b>迪士尼探索家度假酒店</b>。</p>
+  <div class="warn"><b>先看尊享卡（快速通關）的日期：</b>卡只在選定當天有效，8 項各用 1 次，兩天不能拆開用。下面以用在 <b>12/12</b> 來排：週六人多、待得最久，又晚一點才進園，最划算。</div>
+  <details class="swap"><summary>卡的日期是 12/13？改用這個順序</summary>
+   <p><b>12/12 不用卡：</b>雪嶺滑雪橇 → 小熊維尼 → 午餐 → 魔法書房 13:45 → 玩具兵團跳降傘 → 巡遊 16:45 → 獅子王 18:45 → 煙火 21:00</p>
+   <p><b>12/13 用卡（10:00–15:00）：</b>魔雪奇幻之旅 → 米奇幻想曲 → 小小世界 → 星戰 → 鐵甲奇俠 → 蟻俠 → 午餐 → 迷離大宅 → 灰熊山礦車</p></details>
   <div class="slots" data-d="d2"></div>
-  <div class="card"><div class="kind">迪士尼小抄</div><h3>帶 5、7 歲小孩玩迪士尼</h3>
+  <div class="card"><h3>樂園小抄</h3>
    <ul>
-    <li>下載<b>香港迪士尼樂園 App</b>：看等候時間、表演時間、地圖，也可加購尊享卡（Premier Access）</li>
-    <li><b>魔雪奇緣世界</b>（Frozen 園區）、玩具總動員大本營、小小世界、米奇幻想曲，適合這個年紀</li>
-    <li>刺激設施有<b>身高限制</b>，5 歲小孩可能不到；大人可用<b>替換輪候</b>（Rider Switch）輪流搭</li>
-    <li>聖誕期間有限定裝飾與遊行，晚上城堡煙火秀時間以 App 為準</li>
-    <li>飯店有免費接駁巴士往返樂園</li>
+    <li><b>身高限制：</b>灰熊山礦車 112cm、鐵甲奇俠和星戰 102cm、雪嶺滑雪橇 95cm、玩具兵團 81cm。出發前先量。</li>
+    <li><b>小孩不能玩時：</b>到入口說要「乘客輪換」，大人輪流玩，不用重排。</li>
+    <li><b>卡的項目臨時停開：</b>當天可換另一項適用設施，但不能重複玩同一項。</li>
+    <li><b>等候時間</b>看香港迪士尼樂園 App，超過備案寫的分鐘數就換。</li>
    </ul></div>
 </section>
 
@@ -234,6 +269,39 @@ const optHtml=id=>`<div class="opts">${optSets[id].map(([g,l])=>`<h4>${g}</h4>`+
  <div class="acts"><button class="btn${on?' fill':''}" data-want="${esc(k)}" aria-pressed="${!!on}">${on?'已標記':'想去'}</button><a class="btn" href="${gm(o.q)}" target="_blank" rel="noopener">地圖</a></div></div>`}).join('')).join('')}
  <p class="meta">星等為 2026/12/3 的 Google 地圖評分；營業時間以週四查到的為準，週五請再確認。步行時間由飯店估算。</p></div>`;
 
+const modes={card:'用尊享卡',queue:'一般排隊',show:'表演',rest:'休息'};
+// time, name, mode, where + note, backup
+const plans={
+ p2:[
+  ['11:00','蟻俠與黃蜂女：擊戰特攻！','card','明日世界，射擊遊戲，沒有身高限制。','先玩旁邊的鐵甲奇俠，再回來。'],
+  ['11:25','鐵甲奇俠飛行之旅','card','明日世界，102cm 以上。','不夠高的小孩跟一位大人去坐太空飛碟。'],
+  ['11:50','星戰極速穿梭','card','明日世界，102cm 以上，全黑的雲霄飛車。','小孩怕黑就別勉強，大人輪流玩。'],
+  ['12:20','午餐','rest','幻想世界的皇室宴會廳。','沒位子就先玩小小世界（用卡），13:00 後再吃。'],
+  ['13:20','迪士尼魔法書房','show','13:45 開演，約 30 分鐘，提早 20 分鐘排隊。','滿座改看 16:30 或 17:45，或城堡前 14:45 的聖誕表演。'],
+  ['14:20','米奇幻想曲','card','幻想世界，立體電影，坐著休息。','下一場等太久就先去小小世界。'],
+  ['14:45','小小世界','card','幻想世界，約 9 分鐘的遊船。','跟米奇幻想曲對調。'],
+  ['15:15','魔雪奇幻之旅','card','魔雪奇緣世界，必玩。平常要排 60–90 分鐘，這張卡最值得用在這裡。','臨時暫停就先往下玩，傍晚再回來，卡當天都有效。'],
+  ['16:00','玩具兵團跳降傘','queue','反斗奇兵大本營，81cm 以上。','超過 40 分鐘，改玩轉轉彈弓狗或直接跳過。'],
+  ['16:45','迷離大宅','card','迷離莊園，必玩，沒有身高限制。','先玩灰熊山礦車，再回來。'],
+  ['17:20','灰熊山極速礦車','card','灰熊山谷，必玩，112cm 以上。','5 歲可能不夠高，用乘客輪換，大人輪流玩。'],
+  ['18:15','獅子王慶典','show','探險世界，18:45 開演，提早 30 分鐘排隊。','排不到就先吃晚餐，提早去占煙火位置。'],
+  ['19:20','晚餐','rest','城堡或小鎮大街附近，方便接著看煙火。','餐廳客滿就買輕食，邊等邊吃。'],
+  ['20:10','迪士尼星夢光影之旅','show','21:00 開始。到小鎮大街中線、離城堡 50–80 公尺的位置等。只有今晚看得到。','前面滿了就站小鎮大街後段，散場也比較快。']],
+ p3:[
+  ['10:00','雪嶺滑雪橇','queue','魔雪奇緣世界，95cm 以上。下午常排 50–70 分鐘，所以一開園先衝。','超過 30 分鐘，先玩小熊維尼。'],
+  ['10:35','小熊維尼歷險之旅','queue','幻想世界，沒有身高限制。','超過 30 分鐘，改坐瘋帽子旋轉杯，巡遊時再回來排。'],
+  ['11:10','小飛象旋轉世界','queue','幻想世界，5 歲很適合。','超過 30 分鐘，改坐灰姑娘旋轉木馬。'],
+  ['11:40','森林小天地','show','11:30 起，先在 App 領免費的預約等候卡。','領不到就改坐瘋帽子旋轉杯。'],
+  ['12:10','迪士尼好友巡遊派對','show','12:30 開始，在幻想世界起點看，看完離下一站近。','位子滿了就不看，趁大家看巡遊去排小熊維尼。'],
+  ['13:00','午餐','rest','過了尖峰再吃。','人多就買輕食，或出園後在飯店吃。'],
+  ['13:50','森林河流之旅','queue','探險世界，沒有身高限制。','超過 30 分鐘就跳過，直接買紀念品。'],
+  ['14:25','買紀念品','rest','小鎮大街，就在出口旁。15:00 出園。','結帳排太長就算了，機場也有伴手禮可買。']]
+};
+const planHtml=id=>{const p=plans[id],n=p.filter(r=>r[2]=='card').length;
+ return `<div class="plan">${n?`<div class="count"><span>尊享卡已用</span><span data-count="${id}"></span></div>`:''}${p.map((r,i)=>{const k='r:'+id+r[1],on=!!store[k];
+ return `<div class="ride${on?' on':''}"><div><div class="top"><span>${i+1}. ${r[0]}</span><span class="mode ${r[2]}">${modes[r[2]]}</span></div><b>${r[1]}</b><p>${r[3]}</p><p class="alt"><strong>備案：</strong>${r[4]}</p></div><button data-ride="${k}" aria-pressed="${on}" aria-label="${r[1]} 玩了">玩了</button></div>`}).join('')}</div>`};
+const countCards=()=>document.querySelectorAll('[data-count]').forEach(c=>{const l=plans[c.dataset.count].filter(r=>r[2]=='card');c.textContent=l.filter(r=>store['r:'+c.dataset.count+r[1]]).length+' / '+l.length});
+
 const days={
  d1:{date:11,stops:['機場','東薈城','尖沙咀','星光大道','晚餐','夜景'],slots:[
  {s:'11:00',e:'12:15',h:'抵達香港機場 → 東薈城寄放行李',b:['<b>交通：</b>入境領行李後搭 <b>S1 或 S56 巴士</b> 到終點「東涌站／東薈城」，約 10–15 分鐘，大人八達通 HK$3.7（小孩半價）','或搭計程車約 HK$45–55；6 人需分 <b>2 台</b>','<b>寄行李：</b>東薈城 <b>B2 或 B3</b> 智慧儲物櫃，大櫃約 HK$20–25／2 小時；客滿可改寄旁邊 KJ Lockers','小孩的小童八達通可在機場客務中心先買好'],m:[['東薈城','東薈城名店倉 Citygate Outlets']]},
@@ -244,17 +312,17 @@ const days={
  {s:'20:15',e:'21:15',h:'維港夜景：從清單挑一個',tag:'未決定',b:['不用訂票的放前面；想坐下來喝一杯，再看餐酒館'],m:[],opts:'view'},
  {s:'21:15',e:'',h:'散步回飯店休息',b:['海濱步行回飯店約 10–15 分鐘；小孩累了可搭計程車（2 台）'],m:[['酒店',HOTEL]],note:SUG}
  ]},
- d2:{date:12,stops:['尖沙咀','探索家酒店','樂園','城堡煙火','回酒店'],slots:[
+ d2:{date:12,stops:['尖沙咀','探索家','樂園','煙火','回酒店'],slots:[
  {s:'08:00',e:'09:15',h:'尖沙咀早餐 → 退房',b:['樂意點心（漢口道 19–21 號，08:00 開門）或飯店附近茶餐廳','退房，行李全部帶走'],m:[['樂意點心','樂意點心 尖沙咀']],note:SUG},
  {s:'09:15',e:'10:15',h:'前往迪士尼探索家度假酒店',b:['<b>建議：</b>帶行李＋小孩，搭 <b>2 台計程車</b>直達探索家酒店，約 35–45 分鐘，每台約 HK$250–350','<b>港鐵：</b>尖沙咀 → 荃灣線到「荔景」→ 東涌線到「欣澳」→ 迪士尼線到「迪士尼站」，約 50 分鐘、轉 2 次，再轉飯店接駁巴士','計程車請司機開到「迪士尼探索家度假酒店」，不是樂園門口'],m:[['探索家酒店',LODGE]],note:SUG},
  {s:'10:15',e:'10:45',h:'飯店寄行李 → 搭接駁巴士進樂園',b:['入住時間通常 15:00，先在櫃台<b>寄放行李</b>、登記入住資料','搭飯店<b>免費接駁巴士</b>到樂園門口'],m:[['探索家酒店',LODGE]]},
- {s:'10:45',e:'20:30',h:'香港迪士尼樂園：第一天',b:['一進園先排最想玩的熱門設施（魔雪奇緣世界等）','午餐在園內，避開 12:00–13:00 尖峰','下午小孩累可回飯店休息，傍晚再進園','晚上<b>城堡煙火秀</b>，時間以 App 為準，提早 30 分鐘卡位'],m:[['樂園','香港迪士尼樂園 Hong Kong Disneyland']],note:SUG},
- {s:'20:30',e:'',h:'回探索家酒店辦入住、休息',b:['搭接駁巴士回飯店，領行李入房','早點睡，明早有迪士尼早餐'],m:[['探索家酒店',LODGE]]}
+ {s:'10:45',e:'21:30',h:'香港迪士尼樂園：第一天（用尊享卡）',b:['照順序玩，玩完按「玩了」，上方會算卡用了幾項','小孩累了就跳過玩具兵團或獅子王，回飯店休息，20:00 再進園看煙火'],m:[['樂園','香港迪士尼樂園 Hong Kong Disneyland']],plan:'p2'},
+ {s:'21:30',e:'',h:'回探索家酒店辦入住、休息',b:['搭接駁巴士回飯店，領行李入房','早點睡，明早有迪士尼早餐'],m:[['探索家酒店',LODGE]]}
  ]},
  d3:{date:13,stops:['迪士尼早餐','樂園','退房','機場'],slots:[
- {s:'08:00',e:'09:30',h:'迪士尼卡通人物早餐',tag:'帶早餐券',b:['<b>雲龍軒</b>就在探索家酒店內，7:30–11:00；請以早餐券上的餐廳為準','卡通人物會輪流到桌邊，準備好手機拍照、小孩簽名本'],m:[['雲龍軒','雲龍軒 Dragon Wind 迪士尼探索家度假酒店']],note:'早餐時間以券上預約時段為準'},
- {s:'09:30',e:'11:00',h:'回飯店退房、寄行李',b:['退房時間通常 11:00，退房後行李寄放櫃台','請櫃台幫忙<b>預約 15:45 的 2 台計程車</b>往機場'],m:[['探索家酒店',LODGE]],note:SUG},
- {s:'11:00',e:'15:00',h:'樂園第二天（如有買 2 日票）',b:['補玩昨天沒排到的設施、買紀念品','午餐在園內或飯店','<b>15:00 前離園</b>，不要拖'],m:[['樂園','香港迪士尼樂園 Hong Kong Disneyland']],note:'如果沒有第二天門票，可改在飯店園區、迪士尼湖濱公園散步'},
+ {s:'07:30',e:'08:45',h:'迪士尼卡通人物早餐',tag:'帶早餐券',b:['<b>雲龍軒</b>就在探索家酒店內，7:30–11:00；請以早餐券上的餐廳為準','卡通人物會輪流到桌邊，準備好手機拍照、小孩簽名本'],m:[['雲龍軒','雲龍軒 Dragon Wind 迪士尼探索家度假酒店']],note:'以券上時段為準。越早吃，越趕得上 10:00 開園；前一晚太累就晚點進園，從清單中段開始玩'},
+ {s:'08:45',e:'09:30',h:'退房、寄行李',b:['退房時間通常 11:00，退房後行李寄放櫃台','請櫃台幫忙<b>預約 15:45 的 2 台計程車</b>往機場'],m:[['探索家酒店',LODGE]],note:SUG},
+ {s:'09:30',e:'15:00',h:'樂園第二天（不用卡）',b:['<b>09:45 到門口等 10:00 開園</b>，開園後第一個小時排隊最短','<b>15:00 前離園</b>，不要拖'],m:[['樂園','香港迪士尼樂園 Hong Kong Disneyland']],plan:'p3'},
  {s:'15:00',e:'15:45',h:'回飯店領行李',b:['搭接駁巴士回探索家酒店','領行李、上廁所、小孩換舒服衣服'],m:[['探索家酒店',LODGE]]},
  {s:'15:45',e:'16:15',h:'計程車到香港機場',b:['<b>2 台計程車</b>，約 20–25 分鐘，每台約 HK$150–220','備案：迪士尼站 → 欣澳 → 東涌，再搭 S1 巴士到機場，約 50 分鐘'],m:[['香港機場','香港國際機場 一號客運大樓']],note:SUG},
  {s:'16:15',e:'17:00',h:'抵達機場、報到',tag:'17:00 前',b:['最晚 <b>17:00 抵達</b>，到航空公司櫃台報到','到機場港鐵客務中心<b>退小童八達通</b>，取回押金和餘額','剩下的港幣可在機場便利店、餐廳花掉'],m:[['香港機場','香港國際機場 一號客運大樓']]}
@@ -273,13 +341,16 @@ document.querySelectorAll('.slots').forEach(box=>{
   <div><span class="nowtag">● 現在這個時段</span><h3>${x.h}${x.tag?`<span class="tag">${x.tag}</span>`:''}</h3>
   <ul>${x.b.map(l=>`<li>${l}</li>`).join('')}</ul>${x.note?`<p class="meta">${x.note}</p>`:''}
   <div class="acts">${x.m.map(([n,q])=>`<a class="btn" href="${gm(q)}" target="_blank" rel="noopener">地圖：${n}</a>`).join('')}${x.tel?`<a class="btn red" href="tel:${x.tel}">撥號訂位</a>`:''}
-  <button class="btn fill" data-done="${k}">${done?'取消完成':'標記完成'}</button></div></div>${x.opts?optHtml(x.opts):''}</div>`}).join('');
- box.addEventListener('click',e=>{const w=e.target.closest('[data-want]');
+  <button class="btn fill" data-done="${k}">${done?'取消完成':'標記完成'}</button></div></div>${x.opts?optHtml(x.opts):''}${x.plan?planHtml(x.plan):''}</div>`}).join('');
+ box.addEventListener('click',e=>{const v=e.target.closest('[data-ride]');
+  if(v){const k=v.dataset.ride,on=store[k]=!store[k];save();v.closest('.ride').classList.toggle('on',on);v.setAttribute('aria-pressed',on);countCards();return}
+  const w=e.target.closest('[data-want]');
   if(w){const k=w.dataset.want,on=store[k]=!store[k];save();w.closest('.opt').classList.toggle('on',on);w.classList.toggle('fill',on);w.setAttribute('aria-pressed',on);w.textContent=on?'已標記':'想去';return}
   const b=e.target.closest('[data-done]');if(!b)return;const k=b.dataset.done;
   store[k]=!store[k];save();b.closest('.slot').classList.toggle('done',store[k]);b.textContent=store[k]?'取消完成':'標記完成'});
 });
 
+countCards();
 const foods=[
  {n:'樂意點心',k:'港式點心 ★ 4.2',a:'漢口道 19–21 號地舖，08:00–23:30',d:'常排隊；排在 Day 2 早餐。電話 +852 2336 8939。',q:'樂意點心 尖沙咀',src:'https://share.google/SUjLxiuukg5lVMDdV'},
  {n:'全滿記火鍋',k:'港式火鍋 ★ 4.9',a:'彌敦道慶方地庫 S26 舖（重慶大廈旁）',d:'招牌沙嗲湯底；特殊海鮮需提前約 2 天預訂。電話 +852 5967 1133。',q:'全滿記火鍋 尖沙咀',src:'https://share.google/J1ucA9Li3zocDnFFB'},
@@ -310,7 +381,7 @@ const prep=[
  ['港幣現金','珍妮曲奇和部分小店只收現金，建議每家帶 HK$1,500–2,000 現金備用'],
  ['決定並預訂 12/11 晚餐','從 Day 1 的清單挑一間，6 人（2 位小孩），18:30'],
  ['決定 12/11 晚上看夜景的方式','搭天星小輪不用訂；想去餐酒館，先訂位並問能否帶小孩'],
- ['迪士尼門票','確認張數、日期（12/12、12/13）、小童票；電子票存在手機'],
+ ['迪士尼門票','2 日票之外，<b>12/12、12/13 都要先做入園預約</b>，沒預約不能進園'],
  ['探索家酒店訂房確認','房間人數、入住 12/12、退房 12/13'],
  ['迪士尼早餐券','確認餐廳名稱與預約時段，截圖存好'],
  ['香港迪士尼樂園 App','先下載、登入、綁定門票'],
@@ -318,7 +389,9 @@ const prep=[
  ['網路 eSIM／漫遊','6 人至少 2–3 支手機有網路，方便分頭找路'],
  ['英式轉接頭','香港插座為英式三孔（G 型），220V'],
  ['TAIKOO+ App','先下載註冊，東薈城領 CLUB CG 旅客現金券'],
- ['小孩用品','外套、水壺、零食、迪士尼走很多路，推車或背帶']
+ ['小孩用品','外套、水壺、零食、迪士尼走很多路，推車或背帶'],
+ ['尊享卡（快速通關）','確認有效日期、包含哪幾項，以及 3 歲以上是否每人都有一張'],
+ ['量小孩身高','穿鞋量，對照 Day 2 的身高限制']
 ];
 document.getElementById('prepList').innerHTML=prep.map(([b,t],i)=>`<li><label><input type="checkbox" id="p${i}" ${store['p'+i]?'checked':''}><span><b>${b}</b><span>${t}</span></span></label></li>`).join('');
 document.getElementById('prepList').addEventListener('change',e=>{store[e.target.id]=e.target.checked;save()});
@@ -348,7 +421,7 @@ const drawSky=()=>{const W=sky.clientWidth,H=sky.clientHeight;let s=7,rnd=()=>(s
  let b='';const base=H*0.52;
  for(let x=0;x<W;){const w=14+rnd()*26,h=18+rnd()*60*(x>W*.55&&x<W*.75?1.6:1);b+=`<rect x="${x}" y="${base-h}" width="${w}" height="${h+2}" fill="#0a4f39"/>`;
   for(let wy=base-h+6;wy<base-4;wy+=8)for(let wx=x+3;wx<x+w-4;wx+=6)if(rnd()>.55)b+=`<rect x="${wx}" y="${wy}" width="2.5" height="3" fill="#ffe7a3" opacity=".85"/>`;x+=w+2}
- const pad=26,step=(W-pad*2)/(stops.length-1),ry=H*0.78;
+ const pad=26,step=(W-pad*2)/(stops.length-1),ry=H*0.72;
  let r=`<line x1="${pad}" y1="${ry}" x2="${W-pad}" y2="${ry}" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>`;
  stops.forEach((n,i)=>{const x=pad+i*step,last=i==stops.length-1;r+=`<circle cx="${x}" cy="${ry}" r="7" fill="${last?'#d8262f':'#fff'}" stroke="#0c6b4c" stroke-width="3"/><text x="${x}" y="${ry+24}" text-anchor="${i==0?'start':last?'end':'middle'}" font-size="${W<420?12:13}" font-weight="700" fill="#fff">${W<380&&stops.length>5&&i%2&&!last?'':n}</text>`});
  sky.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a65a"/><stop offset="1" stop-color="#e86a5a"/></linearGradient><linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c6b4c"/><stop offset="1" stop-color="#084a35"/></linearGradient></defs>
