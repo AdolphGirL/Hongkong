@@ -99,6 +99,12 @@ footer{color:var(--mute);font-size:13px;padding-block:20px 40px;border-top:1px s
 .ride .alt{color:var(--mute)}
 .ride .alt strong{color:var(--yk)}
 .mode{font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;border:1.5px solid var(--line);color:var(--mute)}
+.wx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.wx b{font-size:22px;font-weight:900;color:var(--g);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wx p{margin:0;font-size:15px;line-height:1.5}
+.wx .foot{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;font-size:14px;color:var(--mute)}
+.wx a{color:var(--g);font-weight:700;padding:10px 0}
+.wx .al{grid-column:1/-1;color:var(--r);font-weight:700}
 .fac{margin:8px 0 0;font-size:15px;line-height:1.5}
 .fac .mode{margin-right:6px;white-space:nowrap;color:var(--g);border-color:var(--g)}
 .fac .mode.sm{color:var(--mute);border-color:var(--mute)}
@@ -153,6 +159,7 @@ nav{margin-top:8px}
 <section id="d1">
   <h2>12/11（五）機場 → 東涌 → 尖沙咀</h2>
   <p class="lead">點時段可標記「完成」。當天打開會自動標出現在的時段。</p>
+  <div class="wx" data-wx="20261211"></div>
   <div class="acts near"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%85%AC%E5%BB%81" target="_blank" rel="noopener">急著找廁所：開地圖找最近的</a></div>
   <div class="slots" data-d="d1"></div>
 </section>
@@ -160,6 +167,7 @@ nav{margin-top:8px}
 <section id="d2" hidden>
   <h2>12/12（六）轉往迪士尼，玩一整天</h2>
   <p class="lead">樂園 10:00–21:00，煙火 21:00。住<b>迪士尼探索家度假酒店</b>。</p>
+  <div class="wx" data-wx="20261212"></div>
   <div class="warn"><b>先看尊享卡（快速通關）的日期：</b>卡只在選定當天有效，8 項各用 1 次，兩天不能拆開用。下面以用在 <b>12/12</b> 來排：週六人多、待得最久，又晚一點才進園，最划算。</div>
   <details class="swap"><summary>卡的日期是 12/13？改用這個順序</summary>
    <p><b>12/12 不用卡：</b>雪嶺滑雪橇 → 小熊維尼 → 午餐 → 魔法書房 13:45 → 玩具兵團跳降傘 → 巡遊 16:45 → 獅子王 18:45 → 煙火 21:00</p>
@@ -179,6 +187,7 @@ nav{margin-top:8px}
 <section id="d3" hidden>
   <h2>12/13（日）迪士尼早餐 → 機場返台</h2>
   <p class="lead">最晚 <b>17:00 抵達機場</b>，往回推算 15:45 從迪士尼出發。</p>
+  <div class="wx" data-wx="20261213"></div>
   <div class="warn" id="bf"><b>早餐券最可能是「雲龍軒 Dragon Wind」</b>，就在探索家酒店裡，自助早餐 7:30–11:00，米奇和朋友會來互動。請對一下券上的餐廳名稱。
    <p style="margin:6px 0 0">若券上寫的是<b>翠樂庭</b>（迪士尼樂園酒店），官網公告該酒店 2026/10/12 起暫停營業，請盡快聯絡購買處。</p></div>
   <div class="acts near"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%85%AC%E5%BB%81" target="_blank" rel="noopener">急著找廁所：開地圖找最近的</a></div>
@@ -377,8 +386,22 @@ document.querySelectorAll('[data-smoke]').forEach(b=>b.innerHTML=`<details class
  <li><b>探索家酒店：</b>出大門右邊，接駁巴士站前面</li></ul>
  <div class="acts"><a class="btn" href="${gm('22.31389,114.04047')}" target="_blank" rel="noopener">地圖：幻想世界</a><a class="btn" href="${gm('大冒險家餐廳 香港迪士尼樂園')}" target="_blank" rel="noopener">地圖：迷離莊園</a></div>
  <p>官方沒有公布位置，這是 2024–2025 年遊客整理的，找不到就問工作人員。其他地方和排隊時都禁菸，罰 HK$3,000。</p></details>`);
-const toMin=t=>{const[a,b]=t.split(':');return +a*60+ +b};
 const hk=new Date(Date.now()+(new Date().getTimezoneOffset()+480)*60000);
+// weather: Hong Kong Observatory open data; the values below show until a live update arrives
+const wx={'20261211':{lo:17,hi:21,t:'大致多雲，有幾陣雨。天氣清涼。',p:'中低',u:'2026-12-04T16:30'},'20261212':{lo:18,hi:22,t:'大致多雲，日間短暫時間有陽光。早上稍涼。',p:'低',u:'2026-12-04T16:30'},'20261213':{lo:20,hi:24,t:'大致多雲。',p:'低',u:'2026-12-04T16:30'},...store.wx};
+const wxNow={};
+const drawWx=()=>document.querySelectorAll('[data-wx]').forEach(b=>{const w=wx[b.dataset.wx],n=b.dataset.wx==wxNow.day?wxNow:{};
+ b.innerHTML=`<b>${w.lo}–${w.hi}°C</b><p>${n.temp!=null?`現在 ${esc(n.temp)}°C。`:''}${n.text?'':esc(w.t)}降雨機率${esc(w.p)}。</p>${n.text?`<p style="grid-column:1/-1">${esc(n.text)}</p>`:''}${n.warn?`<p class="al">生效中的警告：${esc(n.warn)}</p>`:''}<div class="foot"><span>${esc((n.u||w.u).slice(5,16).replace('-','/').replace('T',' '))} 更新</span><a href="https://www.hko.gov.hk/tc/wxinfo/currwx/fnd.htm" target="_blank" rel="noopener">香港天文台九天預報</a></div>`});
+drawWx();
+const hko=t=>fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?lang=tc&dataType='+t).then(r=>r.json());
+hko('fnd').then(j=>{j.weatherForecast.forEach(f=>{if(wx[f.forecastDate])wx[f.forecastDate]={lo:f.forecastMintemp.value,hi:f.forecastMaxtemp.value,t:f.forecastWeather,p:f.PSR,u:j.updateTime}});store.wx=wx;save();drawWx()}).catch(()=>{});
+// the 9-day forecast starts tomorrow, so on a trip day read today's own forecast
+{const day=''+hk.getFullYear()+(hk.getMonth()+1)+String(hk.getDate()).padStart(2,'0');
+ if(wx[day]){const put=o=>{Object.assign(wxNow,o,{day});drawWx()};
+  hko('flw').then(j=>put({text:j.forecastDesc,u:j.updateTime})).catch(()=>{});
+  hko('rhrread').then(j=>{const t=j.temperature.data.find(x=>x.place=='香港天文台');if(t)put({temp:t.value})}).catch(()=>{});
+  hko('warnsum').then(j=>put({warn:Object.values(j).filter(x=>x.actionCode!='CANCEL').map(x=>x.name).join('、')})).catch(()=>{});}}
+const toMin=t=>{const[a,b]=t.split(':');return +a*60+ +b};
 const nowM=hk.getHours()*60+hk.getMinutes();
 document.querySelectorAll('.slots').forEach(box=>{
  const d=box.dataset.d,day=days[d];
