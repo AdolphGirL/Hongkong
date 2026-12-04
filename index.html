@@ -61,7 +61,7 @@ h3{font-size:18px;margin:0}
 .check li{border-top:1px solid var(--line)}
 .check label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0;cursor:pointer}
 .check input{width:22px;height:22px;accent-color:var(--g);margin-top:3px}
-.check b{display:block}
+.check label>span>b{display:block}
 .check span span{display:block;color:var(--mute);font-size:14.5px}
 .check input:checked+span{opacity:.5;text-decoration:line-through}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:10px;background:var(--soft);border-radius:14px;padding:14px}
@@ -447,8 +447,8 @@ document.getElementById('foods').innerHTML=foods.map(f=>`<div class="card"><div 
  <div class="acts"><a class="btn fill" href="${gm(f.q)}" target="_blank" rel="noopener">開地圖</a>${f.src?`<a class="btn" href="${f.src}" target="_blank" rel="noopener">群組原連結</a>`:''}</div></div>`).join('');
 
 const prep=[
- ['入境登記','台灣居民赴港需先申請「網上預辦入境登記」（免費），<b>每人各自申請，小孩也要</b>，結果截圖或列印帶著'],
- ['台胞證／護照','依入境登記使用的證件攜帶，效期確認'],
+ ['入境登記','台灣居民赴港需先申請「網上預辦入境登記」（免費），<b>每人各自申請，小孩也要</b>。通知書要用 <b>A4 白紙印出來並簽名</b>（小孩由爸媽簽），入境、離境都要出示，別丟掉',[['線上申請','https://www.gov.hk/tc/apps/immdes2taiwanparreg.htm'],['官方說明','https://www.immd.gov.hk/hkt/services/visas/pre-arrival_registration_for_taiwan_residents.html']]],
+ ['台胞證／護照','帶入境登記時填的那本，效期要 6 個月以上'],
  ['八達通','大人用手機加卡；小孩到機場客務中心買小童八達通'],
  ['港幣現金','珍妮曲奇和部分小店只收現金，建議每家帶 HK$1,500–2,000 現金備用'],
  ['決定並預訂 12/11 晚餐','從 Day 1 的清單挑一間，6 人（2 位小孩），18:30'],
@@ -456,18 +456,18 @@ const prep=[
  ['迪士尼門票','2 日票之外，<b>12/12、12/13 都要先做入園預約</b>，沒預約不能進園'],
  ['探索家酒店訂房確認','房間人數、入住 12/12、退房 12/13'],
  ['迪士尼早餐券','確認餐廳名稱與預約時段，截圖存好'],
- ['香港迪士尼樂園 App','先下載、登入、綁定門票'],
+ ['香港迪士尼樂園 App','先下載、登入、綁定門票',[['iPhone 下載','https://apps.apple.com/tw/app/id1077550649'],['Android 下載','https://play.google.com/store/apps/details?id=com.disney.hongkongdisneyland_goo']]],
  ['回程航班','確認起飛時間；17:00 前到機場'],
- ['網路 eSIM／漫遊','6 人至少 2–3 支手機有網路，方便分頭找路'],
+ ['網路 eSIM／漫遊','6 人至少 2–3 支手機有網路，方便分頭找路。用自己的門號漫遊，或另外買 eSIM',[['中華電信漫遊','https://www.cht.com.tw/home/campaign/roamingplan/index'],['台灣大漫遊','https://www.taiwanmobile.com/travel/travel.html'],['遠傳漫遊','https://www.fetnet.net/content/cbu/tw/roaming/index.html'],['Klook eSIM','https://www.klook.com/zh-TW/activity/132216-esim-hong-kong-with-high-speed-and-stable-internet-connection/'],['KKday eSIM','https://www.kkday.com/zh-hk/portable-travel-wifi-sim-card?regions=hong-kong']]],
  ['英式轉接頭','香港插座為英式三孔（G 型），220V'],
- ['TAIKOO+ App','先下載註冊，東薈城領 CLUB CG 旅客現金券'],
+ ['TAIKOO+ App','先下載註冊，東薈城領 CLUB CG 旅客現金券',[['iPhone 下載','https://apps.apple.com/tw/app/id1583514972'],['Android 下載','https://play.google.com/store/apps/details?id=com.taikooplus.app']]],
  ['小孩用品','外套、水壺、零食、迪士尼走很多路，推車或背帶'],
  ['尊享卡（快速通關）','確認有效日期、包含哪幾項，以及 3 歲以上是否每人都有一張'],
  ['量小孩身高','穿鞋量，對照 Day 2 的身高限制'],
  ['菸品（抽菸的人）','<b>電子菸、加熱菸不要帶</b>，帶在身上就會被罰；紙菸每人最多帶 19 支入境'],
  ['上廁所用品','面紙、濕紙巾、乾洗手，小孩多帶一套褲子']
 ];
-document.getElementById('prepList').innerHTML=prep.map(([b,t],i)=>`<li><label><input type="checkbox" id="p${i}" ${store['p'+i]?'checked':''}><span><b>${b}</b><span>${t}</span></span></label></li>`).join('');
+document.getElementById('prepList').innerHTML=prep.map(([b,t,l],i)=>`<li><label><input type="checkbox" id="p${i}" ${store['p'+i]?'checked':''}><span><b>${b}</b><span>${t}</span></span></label>${l?`<div class="acts" style="margin:0 0 12px 38px">${l.map(([n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>`:''}</li>`).join('');
 document.getElementById('prepList').addEventListener('change',e=>{store[e.target.id]=e.target.checked;save()});
 
 const tips=[
